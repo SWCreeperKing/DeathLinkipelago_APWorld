@@ -702,4 +702,4 @@ def gen_create_items(world):
 	filler_items = [key for key, value in filler_weights.items()]
 	filler_weightings = [value for key, value in filler_weights.items()]
 	for _ in range(world.location_count):
-		pool.append(world.create_item(random.choices(filler_items, filler_weightings)[0]))
+		pool.append(world.create_item(world.random.choices(filler_items, weights=filler_weightings, cum_weights=None, k=1)[0]))

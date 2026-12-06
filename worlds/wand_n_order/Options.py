@@ -20,7 +20,7 @@ class LocalFill(Range):
 	"""
 	display_name = "Local Fill"
 	range_start = 10
-	range_end = 97
+	range_end = 100
 	default = 35
 
 

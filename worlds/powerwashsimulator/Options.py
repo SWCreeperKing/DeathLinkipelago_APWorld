@@ -351,7 +351,7 @@ def check_options(world, locations: List[str]):
 
         if amount_to_goal < 0:
             max_levels_to_goal = len(levels_to_goal)
-            amount_to_goal = random.randint(int(max_levels_to_goal / 2), max_levels_to_goal)
+            amount_to_goal = random.randint(math.ceil(max_random / 2), max_levels_to_goal)
 
         allow_below_50 = settings.allow_potentially_excessive_releases
         if amount_to_goal > len(locations):

@@ -12,7 +12,7 @@ def check_options(world):
 	options = world.options
 	random = world.random
 	settings = world.settings
-	items = random.sample(random_starting_config, k=2)
+	items = random.sample(random_starting_config, k=2, counts=None)
 	world.starting_color = items[0][0]
 	world.starting_puzzle = items[0][1]
 	world.starting_color2 = items[1][0]

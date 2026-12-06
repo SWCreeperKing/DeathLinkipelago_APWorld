@@ -32,6 +32,7 @@ def gen_create_regions(world):
 		"Indigo Quarry - Ancient Ruins Transition Overlap": Region("Indigo Quarry - Ancient Ruins Transition Overlap", world.player, world.multiworld),
 		"Indigo Quarry - Ash Isles": Region("Indigo Quarry - Ash Isles", world.player, world.multiworld),
 		"Ancient Ruins Transition": Region("Ancient Ruins Transition", world.player, world.multiworld),
+		"Indigo Quarry - Whole": Region("Indigo Quarry - Whole", world.player, world.multiworld),
 		"Moss Blanket - Main": Region("Moss Blanket - Main", world.player, world.multiworld),
 		"Moss Blanket - Mushroom Island": Region("Moss Blanket - Mushroom Island", world.player, world.multiworld),
 		"Ancient Ruins - Main": Region("Ancient Ruins - Main", world.player, world.multiworld),
@@ -73,6 +74,7 @@ def gen_create_regions(world):
 	connect_region("Dry Reef - Main", "Dry Reef - Beach", region_map, None, lambda state: has_region(state, player, options, "Dry Reef"), False)
 	connect_region("Dry Reef - Beach", "Dry Reef - Ring Island", region_map, None, lambda state: (has_region(state, player, options, "Dry Reef") and get_yaml_option(state, player, options, 'easy_skips')) or (has_region(state, player, options, "Dry Reef") and has_jetpack(state, player, options)), False)
 	connect_region("The Slime Sea - Between Grotto and Dry Reef Island 2", "Dry Reef - Offshoot", region_map, None, lambda state: has_region(state, player, options, "Dry Reef") and has_jetpack(state, player, options), False)
+	connect_region("Dry Reef - Main", "Dry Reef - Offshoot", region_map, None, lambda state: (has_region(state, player, options, "Dry Reef") and has_jetpack(state, player, options)) or (has_region(state, player, options, "Dry Reef") and get_yaml_option(state, player, options, 'precise_movement')), False)
 	connect_region("The Grotto", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now", region_map, None, lambda state: True, False)
 	connect_region("The Slime Sea - Between Grotto and Dry Reef Island 1", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now", region_map, None, lambda state: (get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'dangerous_skips')) or has_jetpack(state, player, options), False)
 	connect_region("The Slime Sea - That One Platform I Refused To Put As A Region Until Now", "The Slime Sea - Between Grotto and Dry Reef Island 1", region_map, None, lambda state: (get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'dangerous_skips')) or has_jetpack(state, player, options), False)
@@ -87,6 +89,10 @@ def gen_create_regions(world):
 	connect_region("Indigo Quarry - After The Bridge", "Indigo Quarry - Ash Isles", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry"), False)
 	connect_region("Indigo Quarry - After The Bridge", "Indigo Quarry - Ancient Ruins Transition Overlap", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry") and has_region(state, player, options, "Ancient Ruins Transition"), False)
 	connect_region("Ancient Ruins Transition", "Indigo Quarry - Ancient Ruins Transition Overlap", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry") and has_region(state, player, options, "Ancient Ruins Transition"), False)
+	connect_region("Indigo Quarry - Before First Bridge", "Indigo Quarry - Whole", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry"), False)
+	connect_region("Indigo Quarry - After The Bridge", "Indigo Quarry - Whole", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry"), False)
+	connect_region("Indigo Quarry - Ash Isles", "Indigo Quarry - Whole", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry"), False)
+	connect_region("Indigo Quarry - Ancient Ruins Transition Overlap", "Indigo Quarry - Whole", region_map, None, lambda state: has_region(state, player, options, "Indigo Quarry"), False)
 	connect_region("Dry Reef - Main", "Moss Blanket - Main", region_map, None, lambda state: has_region(state, player, options, "Moss Blanket") or (has_region(state, player, options, "Moss Blanket") and has_jetpack(state, player, options) and get_yaml_option(state, player, options, 'easy_skips')), False)
 	connect_region("Moss Blanket - Main", "Moss Blanket - Mushroom Island", region_map, None, lambda state: (has_region(state, player, options, "Moss Blanket") and has_jetpack(state, player, options)) or (has_region(state, player, options, "Moss Blanket") and get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'obscure_locations')), False)
 	connect_region("Moss Blanket - Main", "Moss Blanket - Hunter's Domain", region_map, None, lambda state: (has_region(state, player, options, "Moss Blanket") and get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'dangerous_skips')) or (has_region(state, player, options, "Moss Blanket") and has_jetpack(state, player, options)), False)
@@ -107,9 +113,6 @@ def gen_create_regions(world):
 	
 	if options.postgame or (options.easy_skips and options.postgame):
 		connect_region("Post-Game", "Dry Reef - H Vault", region_map, None, lambda state: (has_region(state, player, options, "Dry Reef") and has_jetpack(state, player, options) and get_yaml_option(state, player, options, 'postgame')) or (has_region(state, player, options, "Dry Reef") and get_yaml_option(state, player, options, 'easy_skips') and get_yaml_option(state, player, options, 'postgame')), False)
-	
-	if options.precise_movement:
-		connect_region("Dry Reef - Main", "Dry Reef - Offshoot", region_map, None, lambda state: has_region(state, player, options, "Dry Reef") and get_yaml_option(state, player, options, 'precise_movement'), False)
 	
 	if options.obscure_locations:
 		connect_region("Dry Reef - Main", "The Slime Sea - Mustache Shrine", region_map, None, lambda state: has_jetpack(state, player, options) and has_energy(state, player, options, 3) and get_yaml_option(state, player, options, 'obscure_locations'), False)
@@ -203,6 +206,11 @@ def gen_create_regions(world):
 	
 	if world.options.gadgetsanity:
 		for location in gadget_blueprints:
+			if location[1] in region_map:
+				make_location(world, location[0], location[1], region_map, rule_map, False, True)
+	
+	if world.options.gadgetsanity:
+		for location in gadget_crafts:
 			if location[1] in region_map:
 				make_location(world, location[0], location[1], region_map, rule_map, False, True)
 	
@@ -352,31 +360,36 @@ def gen_create_regions(world):
 		
 	
 	if options.gadgetsanity:
-		make_event_location(world, "Jellystone", "Jellystone", "Jellystone", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Slime Fossil", "Slime Fossil", "Slime Fossil", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Strange Diamond", "Strange Diamond", "Strange Diamond", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Indigonium", "Indigonium", "Indigonium", None, "Indigo Quarry - Before First Bridge", region_map, rule_map, False)
-		make_event_location(world, "Indigonium", "Indigonium", "Indigonium", None, "Indigo Quarry - After The Bridge", region_map, rule_map, False)
-		make_event_location(world, "Glass Shard", "Glass Shard", "Glass Shard", None, "Glass Desert - First Half", region_map, rule_map, False)
-		make_event_location(world, "Buzz Wax", "Buzz Wax", "Buzz Wax", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Hexacomb", "Hexacomb", "Hexacomb", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Royal Jelly", "Royal Jelly", "Royal Jelly", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Wild Honey", "Wild Honey", "Wild Honey", None, "Moss Blanket - Main", region_map, rule_map, False)
-		make_event_location(world, "Wild Honey", "Wild Honey", "Wild Honey", None, "Moss Blanket - Hunter's Domain", region_map, rule_map, False)
-		make_event_location(world, "Pepper Jam", "Pepper Jam", "Pepper Jam", None, "Glass Desert - First Half", region_map, rule_map, False)
-		make_event_location(world, "Primordy Oil", "Primordy Oil", "Primordy Oil", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Spiral Steam", "Spiral Steam", "Spiral Steam", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Lava Dust", "Lava Dust", "Lava Dust", None, "The Ranch", region_map, rule_map, False)
-		make_event_location(world, "Deep Brine", "Deep Brine", "Deep Brine", None, "Dry Reef - Main", region_map, rule_map, False)
-		make_event_location(world, "Deep Brine", "Deep Brine", "Deep Brine", None, "Dry Reef - Beach", region_map, rule_map, False)
-		make_event_location(world, "Deep Brine", "Deep Brine", "Deep Brine", None, "Dry Reef - Offshoot", region_map, rule_map, False)
-		make_event_location(world, "Silky Sand", "Silky Sand", "Silky Sand", None, "Glass Desert - First Half", region_map, rule_map, False)
-		make_event_location(world, "Manifold Cube", "Manifold Cube", "Manifold Cube", None, "Viktor's Workshop", region_map, rule_map, False)
+		make_event_location(world, "Jellystone (The Ranch)", "Jellystone", "Jellystone", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Slime Fossil (The Ranch)", "Slime Fossil", "Slime Fossil", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Strange Diamond (The Ranch)", "Strange Diamond", "Strange Diamond", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Indigonium (Indigo Quarry - Before First Bridge)", "Indigonium", "Indigonium", None, "Indigo Quarry - Before First Bridge", region_map, rule_map, False)
+		make_event_location(world, "Indigonium (Indigo Quarry - After The Bridge)", "Indigonium", "Indigonium", None, "Indigo Quarry - After The Bridge", region_map, rule_map, False)
+		make_event_location(world, "Glass Shard (Glass Desert - First Half)", "Glass Shard", "Glass Shard", None, "Glass Desert - First Half", region_map, rule_map, False)
+		make_event_location(world, "Buzz Wax (The Ranch)", "Buzz Wax", "Buzz Wax", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Hexacomb (The Ranch)", "Hexacomb", "Hexacomb", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Royal Jelly (The Ranch)", "Royal Jelly", "Royal Jelly", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Wild Honey (Moss Blanket - Main)", "Wild Honey", "Wild Honey", None, "Moss Blanket - Main", region_map, rule_map, False)
+		make_event_location(world, "Wild Honey (Moss Blanket - Hunter's Domain)", "Wild Honey", "Wild Honey", None, "Moss Blanket - Hunter's Domain", region_map, rule_map, False)
+		make_event_location(world, "Pepper Jam (Glass Desert - First Half)", "Pepper Jam", "Pepper Jam", None, "Glass Desert - First Half", region_map, rule_map, False)
+		make_event_location(world, "Primordy Oil (The Ranch)", "Primordy Oil", "Primordy Oil", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Spiral Steam (The Ranch)", "Spiral Steam", "Spiral Steam", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Lava Dust (The Ranch)", "Lava Dust", "Lava Dust", None, "The Ranch", region_map, rule_map, False)
+		make_event_location(world, "Deep Brine (Dry Reef - Main)", "Deep Brine", "Deep Brine", None, "Dry Reef - Main", region_map, rule_map, False)
+		make_event_location(world, "Deep Brine (Dry Reef - Beach)", "Deep Brine", "Deep Brine", None, "Dry Reef - Beach", region_map, rule_map, False)
+		make_event_location(world, "Deep Brine (Dry Reef - Offshoot)", "Deep Brine", "Deep Brine", None, "Dry Reef - Offshoot", region_map, rule_map, False)
+		make_event_location(world, "Silky Sand (Glass Desert - First Half)", "Silky Sand", "Silky Sand", None, "Glass Desert - First Half", region_map, rule_map, False)
+		make_event_location(world, "Manifold Cube (The Slimeulation)", "Manifold Cube", "Manifold Cube", None, "The Slimeulation", region_map, rule_map, False)
 		
 	
 	for location in gates:
 		if location[1] in region_map:
 			make_event_location(world, f"Event: {location[0]}", location[0], f"Opened Gate: {location[0]}", None, location[1], region_map, rule_map, False)
+	if world.options.gadgetsanity:
+		for location in gadget_crafts:
+			if location[1] in region_map:
+				make_event_location(world, f"Event: {location[0]}", location[0], location[0], None, location[1], region_map, rule_map, False)
+	
 	if options.plortsanity > 0:
 		make_location(world, "Sell a Pink Plort", "Menu", region_map, rule_map, False, True)
 		make_location(world, "Sell a Tabby Plort", "Menu", region_map, rule_map, False, True)
