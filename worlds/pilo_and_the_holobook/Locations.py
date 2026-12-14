@@ -239,7 +239,7 @@ scan_locations = [
 	["Scan Exhaust (Marsh of Darkness Beyond Tar)", "Marsh of Darkness Beyond Tar"],
 	["Scan Cart (Marsh of Darkness Beyond Tar)", "Marsh of Darkness Beyond Tar"],
 	["Scan Corrupted Plant (3) (Marsh of Darkness Beyond Tar)", "Marsh of Darkness Beyond Tar"],
-	["Scan Wall (Marsh of Darkness Beyond Tar)", "Marsh of Darkness Beyond Tar"],
+	["Scan Wall (Marsh of Darkness Main)", "Marsh of Darkness Main"],
 	["Scan Norbert's Backpack (Broken Planet Beyond Tar)", "Broken Planet Beyond Tar"],
 	["Scan Computer (Broken Planet Beyond Tar)", "Broken Planet Beyond Tar"],
 	["Scan Sign (4) (Broken Planet Beyond Tar)", "Broken Planet Beyond Tar"],
@@ -302,7 +302,7 @@ scan_locations = [
 	["Scan Alien Object (Mysterious Ecosystem Back)", "Mysterious Ecosystem Back"],
 	["Scan Motherplanet Goudron (Broken Planet Tower)", "Broken Planet Tower"],
 	["Scan Abigail Goudron (Mysterious Ecosystem Back)", "Mysterious Ecosystem Back"],
-	["Scan Swamp Goudron (Marsh of Darkness Beyond Tar)", "Marsh of Darkness Beyond Tar"]
+	["Scan Swamp Goudron (Marsh of Darkness Main)", "Marsh of Darkness Main"]
 ]
 
 scan_locations_localfill = [

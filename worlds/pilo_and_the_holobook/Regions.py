@@ -68,7 +68,7 @@ def gen_create_regions(world):
 	connect_region("Inner Lab", "Norbert's Home", region_map, None, lambda state: True, False)
 	connect_region("Norbert's Home", "Norbert's Room", region_map, None, lambda state: True, False)
 	connect_region("Broken Planet Beyond Tar", "Broken Planet Core", region_map, None, lambda state: True, False)
-	connect_region("Workshop", "Credits", region_map, None, lambda state: has(state, player, options, "Tar Absorbtion") and has(state, player, options, "Norbert's Items") and has(state, player, options, "Memory Scanner"), False)
+	connect_region("Workshop", "Credits", region_map, None, lambda state: has(state, player, options, "Tar Absorbtion") and has(state, player, options, "Norbert's Items") and has(state, player, options, "Memory Scanner") and has(state, player, options, "Essence Pump"), False)
 	for location in scan_essences:
 		if location[1] in region_map:
 			make_location(world, location[0], location[1], region_map, rule_map, False, True)
@@ -335,7 +335,7 @@ def gen_create_regions(world):
 	make_event_location(world, "Scan Swamp_Exhaust Metal (Marsh of Darkness Beyond Tar)", "Scan Swamp_Exhaust Metal (Marsh of Darkness Beyond Tar)", "Metal Essence", None, "Marsh of Darkness Beyond Tar", region_map, rule_map, False)
 	make_event_location(world, "Scan Cart Metal (Marsh of Darkness Beyond Tar)", "Scan Cart Metal (Marsh of Darkness Beyond Tar)", "Metal Essence", None, "Marsh of Darkness Beyond Tar", region_map, rule_map, False)
 	make_event_location(world, "Scan CorruptedPlant_03 Leaf (Marsh of Darkness Beyond Tar)", "Scan CorruptedPlant_03 Leaf (Marsh of Darkness Beyond Tar)", "Leaf Essence", None, "Marsh of Darkness Beyond Tar", region_map, rule_map, False)
-	make_event_location(world, "Scan Swamp_Wall01 Metal (Marsh of Darkness Beyond Tar)", "Scan Swamp_Wall01 Metal (Marsh of Darkness Beyond Tar)", "Metal Essence", None, "Marsh of Darkness Beyond Tar", region_map, rule_map, False)
+	make_event_location(world, "Scan Swamp_Wall01 Metal (Marsh of Darkness Main)", "Scan Swamp_Wall01 Metal (Marsh of Darkness Main)", "Metal Essence", None, "Marsh of Darkness Main", region_map, rule_map, False)
 	make_event_location(world, "Scan Hollow's Backpack Metal (Broken Planet Beyond Tar)", "Scan Hollow's Backpack Metal (Broken Planet Beyond Tar)", "Metal Essence", None, "Broken Planet Beyond Tar", region_map, rule_map, False)
 	make_event_location(world, "Scan MoPla_Computer01 Energy (Broken Planet Beyond Tar)", "Scan MoPla_Computer01 Energy (Broken Planet Beyond Tar)", "Energy Essence", None, "Broken Planet Beyond Tar", region_map, rule_map, False)
 	make_event_location(world, "Scan MoPla Sign 4 Energy (Broken Planet Beyond Tar)", "Scan MoPla Sign 4 Energy (Broken Planet Beyond Tar)", "Energy Essence", None, "Broken Planet Beyond Tar", region_map, rule_map, False)
@@ -398,7 +398,7 @@ def gen_create_regions(world):
 	make_event_location(world, "Scan AlienObject Glass (Mysterious Ecosystem Back)", "Scan AlienObject Glass (Mysterious Ecosystem Back)", "Glass Essence", None, "Mysterious Ecosystem Back", region_map, rule_map, False)
 	make_event_location(world, "Scan Motherplanet Goudron Tar (Broken Planet Tower)", "Scan Motherplanet Goudron Tar (Broken Planet Tower)", "Tar Essence", None, "Broken Planet Tower", region_map, rule_map, False)
 	make_event_location(world, "Scan Abigail Goudron Tar (Mysterious Ecosystem Back)", "Scan Abigail Goudron Tar (Mysterious Ecosystem Back)", "Tar Essence", None, "Mysterious Ecosystem Back", region_map, rule_map, False)
-	make_event_location(world, "Scan Swamp Goudron Tar (Marsh of Darkness Beyond Tar)", "Scan Swamp Goudron Tar (Marsh of Darkness Beyond Tar)", "Tar Essence", None, "Marsh of Darkness Beyond Tar", region_map, rule_map, False)
+	make_event_location(world, "Scan Swamp Goudron Tar (Marsh of Darkness Main)", "Scan Swamp Goudron Tar (Marsh of Darkness Main)", "Tar Essence", None, "Marsh of Darkness Main", region_map, rule_map, False)
 	make_event_location(world, "Get Norbert's Items", "Get Norbert's Items", "Norbert's Items", None, "Menu", region_map, rule_map, False)
 	make_event_location(world, "Finish Flower Quest", "Finish Flower Quest", "Flower Quest", None, "Menu", region_map, rule_map, False)
 	make_event_location(world, "Reach Credits", "", "Credits", None, "Credits", region_map, rule_map, False)
