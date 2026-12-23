@@ -56,22 +56,23 @@ class DinoBonesTidyUptheMuseum(World):
 	def set_rules(self):
 		player = self.player
 		options = self.options
-		self.multiworld.completion_condition[self.player] = lambda state: has_crate(state, player, options, 1) and has_crate(state, player, options, 2) and has_crate(state, player, options, 3) and has_crate(state, player, options, 4) and has_crate(state, player, options, 5) and has_crate(state, player, options, 6) and has_crate(state, player, options, 7) and has_crate(state, player, options, 8) and has_crate(state, player, options, 9) and has_crate(state, player, options, 10) and has_crate(state, player, options, 11) and has_crate(state, player, options, 12) and has_crate(state, player, options, 13) and has_crate(state, player, options, 14) and has_crate(state, player, options, 15) and has_crate(state, player, options, 16) and has_crate(state, player, options, 17) and has_crate(state, player, options, 18) and has_crate(state, player, options, 19) and has_crate(state, player, options, 20) and has_crate(state, player, options, 21) and has_crate(state, player, options, 22) and has_crate(state, player, options, 23) and has_crate(state, player, options, 24) and has_crate(state, player, options, 25) and has_crate(state, player, options, 26) and has_crate(state, player, options, 27) and has_crate(state, player, options, 28)
+		self.multiworld.completion_condition[self.player] = lambda state: has_crate(state, player, options, 1) and has_crate(state, player, options, 2) and has_crate(state, player, options, 3) and has_crate(state, player, options, 4) and has_crate(state, player, options, 5) and has_crate(state, player, options, 6) and has_crate(state, player, options, 7) and has_crate(state, player, options, 8) and has_crate(state, player, options, 9) and has_crate(state, player, options, 10) and has_crate(state, player, options, 11) and has_crate(state, player, options, 12) and has_crate(state, player, options, 13) and has_crate(state, player, options, 14) and has_crate(state, player, options, 15) and has_crate(state, player, options, 16) and has_crate(state, player, options, 17) and has_crate(state, player, options, 18) and has_crate(state, player, options, 19) and has_crate(state, player, options, 20) and has_crate(state, player, options, 21) and has_crate(state, player, options, 22) and has_crate(state, player, options, 23) and has_crate(state, player, options, 24) and has_crate(state, player, options, 25) and has_crate(state, player, options, 26) and has_crate(state, player, options, 27) and has_crate(state, player, options, 28) and has_crate(state, player, options, 29) and has_crate(state, player, options, 30) and has_crate(state, player, options, 31) and has_crate(state, player, options, 32) and has_crate(state, player, options, 33) and has_crate(state, player, options, 34) and has_crate(state, player, options, 35) and has_crate(state, player, options, 36)
 
 	def pre_fill(self):
 		player = self.player
 		options = self.options
 		self.random.shuffle(self.local_fill_loc)
 		for _ in range(self.local_location_count):
-		    if len(self.local_fill_loc) == 0:
-		        raise OptionError(
-		            "ㄟ( ▔, ▔ )ㄏ blame other games for touching my speget (aka. other worlds are stealing DinoBones Tidy Up the Museum's prefill locations)\nbug the developers of the other worlds because they shouldn't be interfering with other worlds like this")
-		    
-		    location = self.local_fill_loc.pop()
-		    try:
-		        location.place_locked_item(self.create_item(self.get_filler_item_name()))
-		    except:
-		        pass
+			if len(self.local_fill_loc) == 0:
+				raise OptionError("ㄟ( ▔, ▔ )ㄏ blame other games for touching my speget (aka. other worlds are stealing DinoBones Tidy Up the Museum's prefill locations)\nbug the developers of the other worlds because they shouldn't be interfering with other worlds like this")
+			location = self.local_fill_loc.pop()
+			if location.progress_type is not LocationProgressType.DEFAULT:
+				continue
+			try:
+				location.progress_type = LocationProgressType.EXCLUDED
+			except:
+				pass
+			
 
 	def fill_slot_data(self):
 		characters = [char for char in f"{self.multiworld.seed}{self.player_name}"]

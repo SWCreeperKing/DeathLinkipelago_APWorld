@@ -40,7 +40,15 @@ def gen_create_regions(world):
 		"Crate 25": Region("Crate 25", world.player, world.multiworld),
 		"Crate 26": Region("Crate 26", world.player, world.multiworld),
 		"Crate 27": Region("Crate 27", world.player, world.multiworld),
-		"Crate 28": Region("Crate 28", world.player, world.multiworld)
+		"Crate 28": Region("Crate 28", world.player, world.multiworld),
+		"Crate 29": Region("Crate 29", world.player, world.multiworld),
+		"Crate 30": Region("Crate 30", world.player, world.multiworld),
+		"Crate 31": Region("Crate 31", world.player, world.multiworld),
+		"Crate 32": Region("Crate 32", world.player, world.multiworld),
+		"Crate 33": Region("Crate 33", world.player, world.multiworld),
+		"Crate 34": Region("Crate 34", world.player, world.multiworld),
+		"Crate 35": Region("Crate 35", world.player, world.multiworld),
+		"Crate 36": Region("Crate 36", world.player, world.multiworld)
 	}
 	
 	connect_region("Menu", "Crate 1", region_map, None, lambda state: has_crate(state, player, options, 1), False)
@@ -71,6 +79,14 @@ def gen_create_regions(world):
 	connect_region("Menu", "Crate 26", region_map, None, lambda state: has_crate(state, player, options, 26), False)
 	connect_region("Menu", "Crate 27", region_map, None, lambda state: has_crate(state, player, options, 27), False)
 	connect_region("Menu", "Crate 28", region_map, None, lambda state: has_crate(state, player, options, 28), False)
+	connect_region("Menu", "Crate 29", region_map, None, lambda state: has_crate(state, player, options, 29), False)
+	connect_region("Menu", "Crate 30", region_map, None, lambda state: has_crate(state, player, options, 30), False)
+	connect_region("Menu", "Crate 31", region_map, None, lambda state: has_crate(state, player, options, 31), False)
+	connect_region("Menu", "Crate 32", region_map, None, lambda state: has_crate(state, player, options, 32), False)
+	connect_region("Menu", "Crate 33", region_map, None, lambda state: has_crate(state, player, options, 33), False)
+	connect_region("Menu", "Crate 34", region_map, None, lambda state: has_crate(state, player, options, 34), False)
+	connect_region("Menu", "Crate 35", region_map, None, lambda state: has_crate(state, player, options, 35), False)
+	connect_region("Menu", "Crate 36", region_map, None, lambda state: has_crate(state, player, options, 36), False)
 	for location in bones_pallet:
 		if location[1] in region_map:
 			make_location(world, location[0], location[1], region_map, rule_map, False, False)

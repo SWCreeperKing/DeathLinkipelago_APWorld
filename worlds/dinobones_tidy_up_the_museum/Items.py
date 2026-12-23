@@ -33,7 +33,15 @@ crates = [
 	"Crate 25",
 	"Crate 26",
 	"Crate 27",
-	"Crate 28"
+	"Crate 28",
+	"Crate 29",
+	"Crate 30",
+	"Crate 31",
+	"Crate 32",
+	"Crate 33",
+	"Crate 34",
+	"Crate 35",
+	"Crate 36"
 ]
 
 item_table = {
@@ -49,9 +57,5 @@ def gen_create_items(world):
 	for item in crates:
 		world.location_count -= 1
 		pool.append(world.create_item(item))
-	if world.enable_local_fill:
-		fill = min(math.ceil(world.location_count * (options.local_fill.value/100)), len(world.local_fill_loc))
-		world.location_count -= fill
-		world.local_location_count += fill
 	for _ in range(world.location_count):
 		pool.append(world.create_item("Dust"))
