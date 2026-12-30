@@ -129,29 +129,29 @@ def gen_create_regions(world):
 	make_location(world, "Buy Personal Upgrade (Heart Module lv.1)", "Menu", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Heart Module lv.2)", "Dry Reef - Main", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Heart Module lv.3)", "Dry Reef - Main", region_map, rule_map, False, True)
-	if world.options.include_7z:
+	if options.include_7z:
 		make_location(world, "Buy Personal Upgrade (Heart Module lv.4)", "Ancient Ruins - Main", region_map, rule_map, False, True)
 	
 	make_location(world, "Buy Personal Upgrade (Tank Booster lv.1)", "Menu", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Tank Booster lv.2)", "Dry Reef - Main", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Tank Booster lv.3)", "Dry Reef - Main", region_map, rule_map, False, True)
-	if world.options.include_7z:
+	if options.include_7z:
 		make_location(world, "Buy Personal Upgrade (Tank Booster lv.4)", "Ancient Ruins - Main", region_map, rule_map, False, True)
 	
 	make_location(world, "Buy Personal Upgrade (Dash Boots lv.1)", "Menu", region_map, rule_map, False, True)
-	if world.options.include_7z:
+	if options.include_7z:
 		make_location(world, "Buy Personal Upgrade (Dash Boots lv.2)", "Ancient Ruins - Main", region_map, rule_map, False, True)
 	
 	make_location(world, "Buy Personal Upgrade (Power Core lv.1)", "Menu", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Power Core lv.2)", "Dry Reef - Main", region_map, rule_map, False, True)
 	make_location(world, "Buy Personal Upgrade (Power Core lv.3)", "Dry Reef - Main", region_map, rule_map, False, True)
-	if 1 <= world.options.treasure_cracker_checks:
+	if 1 <= options.treasure_cracker_checks:
 		make_location(world, "Buy Personal Upgrade (Treasure Cracker lv.1)", "Ancient Ruins Transition", region_map, rule_map, False, True)
 	
-	if 2 <= world.options.treasure_cracker_checks:
+	if 2 <= options.treasure_cracker_checks:
 		make_location(world, "Buy Personal Upgrade (Treasure Cracker lv.2)", "Ancient Ruins Transition", region_map, rule_map, False, True)
 	
-	if 3 <= world.options.treasure_cracker_checks:
+	if 3 <= options.treasure_cracker_checks:
 		make_location(world, "Buy Personal Upgrade (Treasure Cracker lv.3)", "Ancient Ruins Transition", region_map, rule_map, False, True)
 	
 	make_location(world, "Buy Personal Upgrade (Jetpack)", "Menu", region_map, rule_map, False, True)
@@ -161,7 +161,7 @@ def gen_create_regions(world):
 	for location in interactables:
 		if location[1] in region_map:
 			make_location(world, location[0], location[1], region_map, rule_map, False, True)
-	if world.options.goal_type == 0:
+	if options.goal_type == 0:
 		make_event_location(world, "Read: The Grotto - The Limitless Black of Space", "The Grotto - The Limitless Black of Space", "Note Read", None, "The Grotto", region_map, rule_map, False)
 		make_event_location(world, "Read: The Overgrowth - Artifical Moss Blanket", "The Overgrowth - Artifical Moss Blanket", "Note Read", None, "The Overgrowth", region_map, rule_map, False)
 		make_event_location(world, "Read: The Lab - The Wonders of Plort Technology", "The Lab - The Wonders of Plort Technology", "Note Read", None, "The Lab", region_map, rule_map, False)
@@ -194,22 +194,22 @@ def gen_create_regions(world):
 		make_event_location(world, "Read: Glass Desert - The Sand Sea", "Glass Desert - The Sand Sea", "Note Read", None, "Glass Desert - Second Half", region_map, rule_map, False)
 		
 	
-	if world.options.enable_stylish_dlc_treasure_pods:
+	if options.enable_stylish_dlc_treasure_pods:
 		for location in dlc_interactables:
 			if location[1] in region_map:
 				make_location(world, location[0], location[1], region_map, rule_map, False, True)
 	
-	if world.options.include_7z:
+	if options.include_7z:
 		for location in corporate_locations:
 			if location[1] in region_map:
 				make_location(world, location[0], location[1], region_map, rule_map, False, True)
 	
-	if world.options.gadgetsanity:
+	if options.gadgetsanity:
 		for location in gadget_blueprints:
 			if location[1] in region_map:
 				make_location(world, location[0], location[1], region_map, rule_map, False, True)
 	
-	if world.options.gadgetsanity:
+	if options.gadgetsanity:
 		for location in gadget_crafts:
 			if location[1] in region_map:
 				make_location(world, location[0], location[1], region_map, rule_map, False, True)
@@ -385,7 +385,7 @@ def gen_create_regions(world):
 	for location in gates:
 		if location[1] in region_map:
 			make_event_location(world, f"Event: {location[0]}", location[0], f"Opened Gate: {location[0]}", None, location[1], region_map, rule_map, False)
-	if world.options.gadgetsanity:
+	if options.gadgetsanity:
 		for location in gadget_crafts:
 			if location[1] in region_map:
 				make_event_location(world, f"Event: {location[0]}", location[0], location[0], None, location[1], region_map, rule_map, False)

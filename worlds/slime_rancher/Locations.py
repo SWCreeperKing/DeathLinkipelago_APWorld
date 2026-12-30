@@ -447,7 +447,7 @@ gadget_blueprints = [
 	["Find Field Kit Blueprint", "The Slimeulation"],
 	["Find Supply Drop Blueprint", "The Slimeulation"],
 	["Find Slimeball Hoop Blueprint", "The Lab"],
-	["Find Slime Stage Blueprint", "The Lab"],
+	["Find #1 Slime Stage Blueprint", "The Lab"],
 	["Find Echo Net Blueprint", "Ancient Ruins - Main"],
 	["Find Handlebar Fashion Pod Blueprint", "The Slime Sea - Mustache Shrine"],
 	["Find Shady Fashion Pod Blueprint", "Moss Blanket - Main"],
@@ -461,8 +461,6 @@ gadget_blueprints = [
 	["Find Fashion Pod Remover Blueprint", "The Lab"],
 	["Find Scuba Fashion Pod Blueprint", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now"],
 	["Find Party Fashion Pod Blueprint", "Ancient Ruins Transition"],
-	["Find Piratey Fashion Pod Blueprint", "The Lab"],
-	["Find Heroic Fashion Pod Blueprint", "The Lab"],
 	["Find Galactic Fashion Pod Blueprint", "The Lab"]
 ]
 
@@ -580,7 +578,7 @@ gadget_crafts = [
 	["Craft: Field Kit", "The Slimeulation"],
 	["Craft: Supply Drop", "The Slimeulation"],
 	["Craft: Slimeball Hoop", "The Lab"],
-	["Craft: Slime Stage", "The Lab"],
+	["Craft: #1 Slime Stage", "The Lab"],
 	["Craft: Echo Net", "Ancient Ruins - Main"],
 	["Craft: Handlebar Fashion Pod", "The Slime Sea - Mustache Shrine"],
 	["Craft: Shady Fashion Pod", "Moss Blanket - Main"],
@@ -594,8 +592,6 @@ gadget_crafts = [
 	["Craft: Fashion Pod Remover", "The Lab"],
 	["Craft: Scuba Fashion Pod", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now"],
 	["Craft: Party Fashion Pod", "Ancient Ruins Transition"],
-	["Craft: Piratey Fashion Pod", "The Lab"],
-	["Craft: Heroic Fashion Pod", "The Lab"],
 	["Craft: Galactic Fashion Pod", "The Lab"]
 ]
 

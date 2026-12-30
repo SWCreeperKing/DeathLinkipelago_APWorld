@@ -81,9 +81,6 @@ class SlimeRancher(World):
 			if "gadgetsanity" in passthrough:
 				options.gadgetsanity = Gadgetsanity(passthrough["gadgetsanity"])
 			
-			if "fix_market_rates" in passthrough:
-				options.fix_market_rates = FixMarketRates(passthrough["fix_market_rates"])
-			
 			if "start_with_drone" in passthrough:
 				options.start_with_drone = StartWithDrone(passthrough["start_with_drone"])
 			
@@ -177,7 +174,6 @@ class SlimeRancher(World):
 			"include_7z": bool(self.options.include_7z),
 			"plortsanity": int(self.options.plortsanity),
 			"gadgetsanity": bool(self.options.gadgetsanity),
-			"fix_market_rates": bool(self.options.fix_market_rates),
 			"start_with_drone": bool(self.options.start_with_drone),
 			"trap_percent": int(self.options.trap_percent),
 			"include_ogden": bool(self.options.include_ogden),

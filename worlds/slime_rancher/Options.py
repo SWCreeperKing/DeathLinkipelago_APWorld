@@ -23,11 +23,11 @@ class GoalType(Choice):
 class MailCount(Range):
 	"""
 	How many Casey's Letters to add to the pool for mcguffin hunt
-	8-20
+	8-50
 	"""
 	display_name = "Mail Count"
 	range_start = 8
-	range_end = 20
+	range_end = 50
 	default = 8
 
 
@@ -95,15 +95,6 @@ class Gadgetsanity(Toggle):
 	- Crafting the gadgets themselves after finding the blueprints
 	"""
 	display_name = "Gadgetsanity"
-
-
-class FixMarketRates(DefaultOnToggle):
-	"""
-	Overrides the default market behavior:
-	instead of https://slimerancher.fandom.com/wiki/Plort_Market_(Slime_Rancher)
-	it will make all plort prices 150% base value, base value listed in the above link
-	"""
-	display_name = "Fix Market Rates"
 
 
 class StartWithDrone(DefaultOnToggle):
@@ -218,7 +209,6 @@ class SlimeRancherOptions(PerGameCommonOptions):
 	include_7z: Include7z
 	plortsanity: Plortsanity
 	gadgetsanity: Gadgetsanity
-	fix_market_rates: FixMarketRates
 	start_with_drone: StartWithDrone
 	trap_percent: TrapPercent
 	include_ogden: IncludeOgden
@@ -251,8 +241,6 @@ class SlimeRancherOptions(PerGameCommonOptions):
 				return self.plortsanity
 			case "gadgetsanity":
 				return self.gadgetsanity
-			case "fix_market_rates":
-				return self.fix_market_rates
 			case "start_with_drone":
 				return self.start_with_drone
 			case "trap_percent":
@@ -286,7 +274,7 @@ def check_options(world):
 	random = world.random
 	settings = world.settings
 	if options.goal_type == 1 and not options.include_7z:
-	    raise_yaml_error(world.player, "7Zee goal type requires you to include 7Zee locations")
+		raise_yaml_error(world.player, "7Zee goal type requires you to include 7Zee locations")
 	if options.accessibility == Accessibility.option_minimal:
 	    print("Slime Rancher doesn't support accessibility minimal, defaulting accessibility to full")
 	    options.accessibility = Accessibility(Accessibility.option_full)

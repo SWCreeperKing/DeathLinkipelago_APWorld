@@ -70,7 +70,7 @@ def get_rule_map(player, options):
 		"Dry Reef - Nested by Tabby Gordo": lambda state: has_cracker(state, player, options, 1),
 		"Dry Reef - Stony Hen Hen Coop": lambda state: has_cracker(state, player, options, 1),
 		"Dry Reef - Hidden Away on an ARCH-ipelago": lambda state: has_jetpack(state, player, options) and has_cracker(state, player, options, 2),
-		"Dry Reef - Overlooking the Tarr Hotspot": lambda state: has_cracker(state, player, options, 2) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'obscure_locations')),
+		"Dry Reef - Overlooking the Tarr Hotspot": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 2)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'obscure_locations')),
 		"Dry Reef - Hidden Crevice Under the Hidden Cliff": lambda state: has_cracker(state, player, options, 3),
 		"Dry Reef - Carrot Patch Cache": lambda state: has_cracker(state, player, options, 2),
 		"Dry Reef - Tiny Not-Huge Island": lambda state: has_jetpack(state, player, options) or (has_jetpack(state, player, options) and get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'dangerous_skips')),
@@ -180,7 +180,7 @@ def get_rule_map(player, options):
 		"Ancient Ruins - Collapsed Upper Staircase": lambda state: has_jetpack(state, player, options) and has_cracker(state, player, options, 3),
 		"Ancient Ruins - The Room With No Door": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)) or (has_cracker(state, player, options, 3) and get_yaml_option(state, player, options, 'precise_movement')),
 		"Ancient Ruins - Shrine Overlooking the Ancient Ruins": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 3) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 3) and get_yaml_option(state, player, options, 'obscure_locations') and get_yaml_option(state, player, options, 'largo_jumps')),
-		"Ancient Ruins - Hidden Nook on a High Up Platform": lambda state: has_cracker(state, player, options, 3),
+		"Ancient Ruins - Hidden Nook on a High Up Platform": lambda state: has_jetpack(state, player, options) and has_cracker(state, player, options, 3),
 		"Ancient Ruins - Follow the Sunken Pillars": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)) or (has_cracker(state, player, options, 3) and get_yaml_option(state, player, options, 'precise_movement') and get_yaml_option(state, player, options, 'obscure_locations')),
 		"Glass Desert - Buried Among Rubble": lambda state: has_cracker(state, player, options, 2),
 		"Glass Desert - Behind a False Wall": lambda state: has_cracker(state, player, options, 2),
@@ -324,7 +324,7 @@ def get_rule_map(player, options):
 		"Gold Slime Lamp": lambda state: has_7zeeLevel(state, player, options, 26),
 		"Sponge Tree": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 1)) or (has_cracker(state, player, options, 1) and get_yaml_option(state, player, options, 'easy_skips'))),
 		"Sponge Shrub": lambda state: (has_cracker(state, player, options, 1)),
-		"Pink Coral Columns": lambda state: (has_cracker(state, player, options, 2) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'obscure_locations'))),
+		"Pink Coral Columns": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 2)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'obscure_locations'))),
 		"Coral Grass Patch": lambda state: (has_cracker(state, player, options, 1)),
 		"Mossy Tree": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 1)) or (has_cracker(state, player, options, 1) and get_yaml_option(state, player, options, 'obscure_locations'))),
 		"Mossy Tree Stump": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 1) and has_energy(state, player, options, 1)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 1) and get_yaml_option(state, player, options, 'precise_movement'))),
@@ -341,7 +341,7 @@ def get_rule_map(player, options):
 		"Star Flower Patch": lambda state: (has_cracker(state, player, options, 2)),
 		"Ruined Pillar": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 2)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'jetpack_boosts')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'largo_jumps')) or (has_cracker(state, player, options, 2) and get_yaml_option(state, player, options, 'precise_movement'))),
 		"Glow Sticks": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)),
-		"Crystal Sconce": lambda state: (has_cracker(state, player, options, 3)),
+		"Crystal Sconce": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)),
 		"Firey Glass Sculpture": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3) and has_energy(state, player, options, 2)),
 		"Thundering Glass Sculpture": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 3)),
 		"Towering Glass Sculpture": lambda state: ((has_jetpack(state, player, options) and has_cracker(state, player, options, 3) and has_energy(state, player, options, 1)) or (has_jetpack(state, player, options) and has_cracker(state, player, options, 3) and get_yaml_option(state, player, options, 'precise_movement'))),
@@ -492,7 +492,7 @@ def get_rule_map(player, options):
 		"Craft: Field Kit": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Rock Plort") and has(state, player, options, "Primordy Oil") and has(state, player, options, "Manifold Cube") and has(state, player, options, "How To Clean Your Workplace: Don't."),
 		"Craft: Supply Drop": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Tabby Plort") and has(state, player, options, "Buzz Wax") and has(state, player, options, "Manifold Cube") and has(state, player, options, "How To Clean Your Workplace: Don't."),
 		"Craft: Slimeball Hoop": lambda state: has(state, player, options, "Tabby Plort") and has(state, player, options, "Hunter Plort") and has(state, player, options, "Jellystone") and has(state, player, options, "Spiral Steam") and has(state, player, options, "Royal Jelly") and has(state, player, options, "Treating Slimes With Less Respect for Empathetic People"),
-		"Craft: Slime Stage": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Indigonium") and has(state, player, options, "Spiral Steam") and has(state, player, options, "Royal Jelly") and has(state, player, options, "Treating Slimes With Less Respect for Empathetic People"),
+		"Craft: #1 Slime Stage": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Indigonium") and has(state, player, options, "Spiral Steam") and has(state, player, options, "Royal Jelly") and has(state, player, options, "Treating Slimes With Less Respect for Empathetic People"),
 		"Craft: Echo Net": lambda state: has(state, player, options, "Honey Plort") and has(state, player, options, "Quantum Plort") and has(state, player, options, "Spiral Steam") and has(state, player, options, "Hexacomb") and has(state, player, options, "Slime Fossil") and has(state, player, options, "IT'S TOO BRIGHT - SUMMONING THE SUN"),
 		"Craft: Handlebar Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Tabby Plort") and has(state, player, options, "Spiral Steam") and has(state, player, options, "Royal Jelly") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
 		"Craft: Shady Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Phosphor Plort") and has(state, player, options, "Primordy Oil") and has(state, player, options, "Hexacomb") and has(state, player, options, "Strange Diamond") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
@@ -506,8 +506,6 @@ def get_rule_map(player, options):
 		"Craft: Fashion Pod Remover": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Deep Brine") and has(state, player, options, "Wild Honey") and has(state, player, options, "Indigonium") and has(state, player, options, "How To Stop People From Having Fun"),
 		"Craft: Scuba Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Puddle Plort") and has(state, player, options, "Deep Brine") and has(state, player, options, "Wild Honey") and has(state, player, options, "Strange Diamond") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
 		"Craft: Party Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Boom Plort") and has(state, player, options, "Wild Honey") and has(state, player, options, "Slime Fossil") and has(state, player, options, "Lava Dust") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
-		"Craft: Piratey Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Rad Plort") and has(state, player, options, "Deep Brine") and has(state, player, options, "DLC And Me"),
-		"Craft: Heroic Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Honey Plort") and has(state, player, options, "Indigonium") and has(state, player, options, "DLC And Me"),
 		"Craft: Galactic Fashion Pod": lambda state: has(state, player, options, "Pink Plort") and has(state, player, options, "Boom Plort") and has(state, player, options, "Wild Honey") and has(state, player, options, "DLC And Me"),
 	}
 
@@ -545,10 +543,10 @@ def has_gate(state, player, options, gate) -> bool:
 	return has(state, player, options, f"Opened Gate: {gate}")
 
 def has_drill(state, player, options) -> bool:
-	return has_any(state, player, options, ["Craft: Novice Drill","Craft: Advanced Drill","Craft: Master Drill","Craft: Titan Drill"])
+	return has_any(state, player, options, ["Novice Drill","Baby's First Extraction Setup","Advanced Drill","Advanced Extracting and Me: Starter Kit","Master Drill","Guide to Starting a Extraction Factory","Titan Drill","Extraction Kingpins of 2026"])
 
 def has_pump(state, player, options) -> bool:
-	return has_any(state, player, options, ["Craft: Novice Pump","Craft: Advanced Pump","Craft: Master Pump","Craft: Abyssal Pump"])
+	return has_any(state, player, options, ["Novice Pump","Baby's First Extraction Setup","Advanced Pump","Advanced Extracting and Me: Starter Kit","Master Pump","Guide to Starting a Extraction Factory","Abyssal Pump","Extraction Kingpins of 2026"])
 
 def has_apiary(state, player, options) -> bool:
-	return has_any(state, player, options, ["Craft: Novice Apiary","Craft: Advanced Apiary","Craft: Master Apiary","Craft: Royal Apiary"])
+	return has_any(state, player, options, ["Novice Apiary","Baby's First Extraction Setup","Advanced Apiary","Advanced Extracting and Me: Starter Kit","Master Apiary","Guide to Starting a Extraction Factory","Royal Apiary","Extraction Kingpins of 2026"])
