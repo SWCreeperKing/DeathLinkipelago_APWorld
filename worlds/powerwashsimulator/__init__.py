@@ -106,7 +106,7 @@ class PowerwashSimulator(World):
 
         self.check_total_filler_count = math.floor(
             (self.check_total_count - self.check_total_progression_count) * self.options.local_fill / 100.0)
-                
+
         if self.options.goal_type == 1:
             levels = [loc for loc in self.options.levels_to_goal.value]
             amount_to_goal = self.options.amount_of_levels_to_goal.value
@@ -147,8 +147,8 @@ class PowerwashSimulator(World):
                 menu_region.connect(next_region)
             else:
                 menu_region.connect(next_region,
-                    rule=lambda state, location_lock=location: state.has(f"{location_lock} Unlock",
-                        self.player))
+                                    rule=lambda state, location_lock=location: state.has(f"{location_lock} Unlock",
+                                                                                         self.player))
 
             self.random.shuffle(location_list)
 
@@ -170,8 +170,8 @@ class PowerwashSimulator(World):
         state = self.multiworld.get_all_state(False)
         state.update_reachable_regions(self.player)
         visualize_regions(self.get_region("Menu"), f"{self.player_name}_world.puml",
-            show_entrance_names=True,
-            regions_to_highlight=state.reachable_regions[self.player])
+                          show_entrance_names=True,
+                          regions_to_highlight=state.reachable_regions[self.player])
 
     def create_items(self) -> None:
         create_items(self)
@@ -179,11 +179,11 @@ class PowerwashSimulator(World):
     def set_rules(self) -> None:
         if self.options.goal_type == 0:
             self.multiworld.completion_condition[self.player] = lambda state: state.has("A Job Well Done", self.player,
-                self.mcguffin_requirement)
+                                                                                        self.mcguffin_requirement)
         else:
             self.multiworld.completion_condition[self.player] = lambda state: state.has("Satisfied the Urge",
-                self.player,
-                self.check_goal_level_count)
+                                                                                        self.player,
+                                                                                        self.check_goal_level_count)
 
     def pre_fill(self) -> None:
         location_map: List[Location] = [self.multiworld.get_location(loc, self.player) for loc in self.filler_locations]
@@ -191,15 +191,16 @@ class PowerwashSimulator(World):
         filler_size = min(filler, len(location_map))
         self.random.shuffle(location_map)
 
-        while filler_size > 0:
+        for _ in range(filler_size):
             if len(location_map) == 0:
                 raise OptionError(
                     "ㄟ( ▔, ▔ )ㄏ blame other games for touching my speget (aka. other worlds are stealing powerwash's prefill locations)\nbug the developers of the other worlds because they shouldn't be interfering with other worlds like this")
 
             location = location_map.pop()
+            if location.progress_type is not LocationProgressType.DEFAULT:
+                continue
             try:
-                location.place_locked_item(self.create_item(self.random.choice(filler_items)))
-                filler_size -= 1
+                location.progress_type = LocationProgressType.EXCLUDED
             except:
                 pass
 

@@ -23,13 +23,16 @@ def create_items(world):
     options: PowerwashSimulatorOptions = world.options
     pool = world.multiworld.itempool
     starting_location = world.starting_location
+    count = world.check_total_count
 
     for location in options.get_locations():
         if location == starting_location: continue
+        count -= 1
         pool.append(world.create_item(f"{location} Unlock"))
 
     for _ in range(world.check_total_mcguffin_count):
+        count -= 1
         pool.append(world.create_item("A Job Well Done"))
 
-    for _ in range(world.check_total_count - world.check_total_filler_count - world.check_total_progression_count):
+    for _ in range(count):
         pool.append(world.create_item(world.random.choice(filler_items)))

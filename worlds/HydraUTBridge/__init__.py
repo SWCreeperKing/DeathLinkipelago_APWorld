@@ -4,6 +4,7 @@ from NetUtils import NetworkItem
 from worlds.LauncherComponents import Component, components, Type
 
 def run_tracker():
+    last_command = ""
     try:
         import logging
         from worlds.tracker.TrackerCore import TrackerCore
@@ -21,9 +22,11 @@ def run_tracker():
 
         print("READY")
 
+        last_command = "slot_name"
         print("slot_name")
         slot_name = input()
 
+        last_command = "game"
         print("game")
         game = input()
 
@@ -31,6 +34,7 @@ def run_tracker():
         tracker_core = TrackerCore(logger, False, False)
         tracker_core.run_generator(None, None)
 
+        last_command = "slot_data"
         print("slot_data")
         slot_data = json.loads(input())
 
@@ -38,10 +42,13 @@ def run_tracker():
         tracker_core.set_slot_params(game, 1, slot_name, 1)
         tracker_core.initalize_tracker_core(connected_cls, slot_data)
 
+        last_command = "missing_locations"
         print("missing_locations")
         tracker_core.set_missing_locations(set(parse_ids(input())))
 
-        deferred_callback = getattr(tracker_core.get_current_world(), "reconnect_found_entrances", None)
+        has_deferred = hasattr(tracker_core.get_current_world(), "reconnect_found_entrances") 
+        if has_deferred:
+            deferred_callback = getattr(tracker_core.get_current_world(), "reconnect_found_entrances", None)
 
         if hasattr(tracker_core.get_current_world(), "found_entrances_datastorage_key"):
             data_keys = getattr(tracker_core.get_current_world(), "found_entrances_datastorage_key", None)
@@ -50,14 +57,25 @@ def run_tracker():
         print("start")
         while True:
             nxt = input()
+            last_command = nxt
             if nxt == "stop": return
 
+            if nxt.startswith("deferred "):
+                match nxt:
+                    case "deferred t":
+                        tracker_core.enforce_deferred_connections = DeferredEntranceMode.default
+                        pass
+                    case "deferred f":
+                        tracker_core.enforce_deferred_connections = DeferredEntranceMode.disabled
+                        pass
+                continue
+                
             if nxt.startswith("missing "):
                 parse = nxt.replace("missing ", "", 1)
                 if parse.strip() != "": tracker_core.set_missing_locations(set(parse_ids(parse)))
                 continue
 
-            if nxt.startswith("entrance "):
+            if nxt.startswith("entrance ") and has_deferred:
                 entrances_got = json.loads(nxt.replace("entrance ", "", 1))
                 for entrance_got in entrances_got:
                     entrance_got = entrance_got.replace("{player}", slot_name, 1)
@@ -105,7 +123,7 @@ def run_tracker():
 
             print(f"Circle {json.dumps(current_circle)}")
     except Exception as err:
-        print(f"ERROR: {err}")
+        print(f"ERROR from [{last_command}]: {err}")
 
 
 def parse_ids(locs: str):
