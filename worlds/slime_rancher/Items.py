@@ -154,8 +154,7 @@ gadget_Useful_item_count = {
 	"Royal Fashion Pod": 1,
 	"Fashion Pod Remover": 1,
 	"Scuba Fashion Pod": 1,
-	"Party Fashion Pod": 1,
-	"Galactic Fashion Pod": 1
+	"Party Fashion Pod": 1
 }
 
 non_progressive_useful_items = {
@@ -223,8 +222,7 @@ blueprint_items = [
 	"Treating Slimes With Less Respect for Empathetic People",
 	"IT'S TOO BRIGHT - SUMMONING THE SUN",
 	"Fashionable Summer For Slimes - Now in Winter!",
-	"How To Stop People From Having Fun",
-	"DLC And Me"
+	"How To Stop People From Having Fun"
 ]
 
 credits_unlocks = [

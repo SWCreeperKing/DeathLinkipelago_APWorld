@@ -460,8 +460,7 @@ gadget_blueprints = [
 	["Find Royal Fashion Pod Blueprint", "Indigo Quarry - Before First Bridge"],
 	["Find Fashion Pod Remover Blueprint", "The Lab"],
 	["Find Scuba Fashion Pod Blueprint", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now"],
-	["Find Party Fashion Pod Blueprint", "Ancient Ruins Transition"],
-	["Find Galactic Fashion Pod Blueprint", "The Lab"]
+	["Find Party Fashion Pod Blueprint", "Ancient Ruins Transition"]
 ]
 
 gadget_crafts = [
@@ -591,8 +590,7 @@ gadget_crafts = [
 	["Craft: Royal Fashion Pod", "Indigo Quarry - Before First Bridge"],
 	["Craft: Fashion Pod Remover", "The Lab"],
 	["Craft: Scuba Fashion Pod", "The Slime Sea - That One Platform I Refused To Put As A Region Until Now"],
-	["Craft: Party Fashion Pod", "Ancient Ruins Transition"],
-	["Craft: Galactic Fashion Pod", "The Lab"]
+	["Craft: Party Fashion Pod", "Ancient Ruins Transition"]
 ]
 
 location_dict = [

@@ -63,7 +63,6 @@ def get_rule_map(player, options):
 		"Buy Personal Upgrade (Treasure Cracker lv.3)": lambda state: has_region(state, player, options, "The Lab"),
 		"The Lab - Tinkerer's Starting Cache": lambda state: has_cracker(state, player, options, 1),
 		"Ogden's Retreat - That's a Whole Lotta Kookabobas": lambda state: has_cracker(state, player, options, 1),
-		"Dry Reef - A Darn Good Boot": lambda state: has_jetpack(state, player, options) or get_yaml_option(state, player, options, 'obscure_locations'),
 		"Dry Reef - Hidden Behind a Short Wall": lambda state: has_cracker(state, player, options, 1),
 		"Dry Reef - Phosphor Gordo's Personal Pod": lambda state: has_cracker(state, player, options, 1),
 		"Dry Reef - In the Cliff Tree's Roots": lambda state: (has_jetpack(state, player, options) and has_cracker(state, player, options, 1)) or (has_cracker(state, player, options, 1) and get_yaml_option(state, player, options, 'easy_skips')),
@@ -506,7 +505,6 @@ def get_rule_map(player, options):
 		"Craft: Fashion Pod Remover": lambda state: has_region(state, player, options, "The Lab") and has(state, player, options, "Pink Plort") and has(state, player, options, "Deep Brine") and has(state, player, options, "Wild Honey") and has(state, player, options, "Indigonium") and has(state, player, options, "How To Stop People From Having Fun"),
 		"Craft: Scuba Fashion Pod": lambda state: has_region(state, player, options, "The Lab") and has(state, player, options, "Pink Plort") and has(state, player, options, "Puddle Plort") and has(state, player, options, "Deep Brine") and has(state, player, options, "Wild Honey") and has(state, player, options, "Strange Diamond") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
 		"Craft: Party Fashion Pod": lambda state: has_region(state, player, options, "The Lab") and has(state, player, options, "Pink Plort") and has(state, player, options, "Boom Plort") and has(state, player, options, "Wild Honey") and has(state, player, options, "Slime Fossil") and has(state, player, options, "Lava Dust") and has(state, player, options, "Fashionable Summer For Slimes - Now in Winter!"),
-		"Craft: Galactic Fashion Pod": lambda state: has_region(state, player, options, "The Lab") and has(state, player, options, "Pink Plort") and has(state, player, options, "Boom Plort") and has(state, player, options, "Wild Honey") and has(state, player, options, "DLC And Me"),
 	}
 
 def get_yaml_option(state, player, options, option) -> bool:
