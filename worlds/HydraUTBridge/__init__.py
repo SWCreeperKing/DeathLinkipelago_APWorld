@@ -1,4 +1,7 @@
 import json
+import traceback
+from inspect import Traceback
+from types import NoneType
 
 from NetUtils import NetworkItem
 from worlds.LauncherComponents import Component, components, Type
@@ -53,10 +56,12 @@ def run_tracker():
         if hasattr(tracker_core.get_current_world(), "found_entrances_datastorage_key"):
             data_keys = getattr(tracker_core.get_current_world(), "found_entrances_datastorage_key", None)
             print(f"sending_data_store_keys {json.dumps(data_keys)}")
-
+            
         print("start")
         while True:
             nxt = input()
+            if nxt == "": continue
+            
             last_command = nxt
             if nxt == "stop": return
 
@@ -81,6 +86,7 @@ def run_tracker():
                     entrance_got = entrance_got.replace("{player}", slot_name, 1)
                     deferred_callback(entrance_got, True)
                 continue
+            elif nxt.startswith("entrance "): continue
 
             if nxt.startswith("next_items "):
                 command_raw = nxt.replace("next_items ", "", 1).split('|')
@@ -102,10 +108,15 @@ def run_tracker():
                 continue
 
             split = nxt.split('|')
+            # last_command = f"{nxt} [=....]"
             tracker_core.set_items_received([make_network_item(item) for item in parse_ids(split[1])])
+            # last_command = f"{nxt} [==...]"
 
             world = tracker_core.get_current_world()
-
+            if world is None:
+                print("ERROR: WORLD IS NONE")
+                return
+            
             def build_location(loc_name):
                 loc_obj = world.get_location(loc_name)
                 return {
@@ -113,7 +124,9 @@ def run_tracker():
                     "is_excluded": loc_obj.progress_type == LocationProgressType.EXCLUDED
                 }
 
+            # last_command = f"{nxt} [===...]"
             state = tracker_core.updateTracker()
+            # last_command = f"{nxt} [====..]"
             current_circle = {
                 "circle": split[0],
                 "location_list": [build_location(loc_name) for loc_name in state.in_logic_locations],
@@ -121,9 +134,12 @@ def run_tracker():
                 "entrances": [entrance.name for entrance in state.unconnected_entrances],
             }
 
+            # last_command = f"{nxt} [=====.]"
             print(f"Circle {json.dumps(current_circle)}")
+            # last_command = f"{nxt} [======]"
     except Exception as err:
         print(f"ERROR from [{last_command}]: {err}")
+        # print(f"ERROR from [{last_command}]:\n{''.join(traceback.format_exception(err))}")
 
 
 def parse_ids(locs: str):
